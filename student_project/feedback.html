@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Feedback Form</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+        }
+        .box {
+            width: 400px;
+            margin: 100px auto;
+            background: white;
+            padding: 20px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: blue;
+            color: white;
+            border: none;
+        }
+        .error {
+            color: red;
+        }
+    </style>
+
+    <script>
+        // 🔹 Validation Function
+        function validateForm() {
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let feedback = document.getElementById("feedback").value;
+
+            if (name == "" || email == "" || feedback == "") {
+                document.getElementById("msg").innerHTML = "All fields are required!";
+                return false;
+            }
+
+            document.getElementById("msg").innerHTML = "";
+            return true;
+        }
+
+        // 🔹 Keypress Validation (Only letters for name)
+        function validateName(event) {
+            let char = event.key;
+            if (!/[a-zA-Z ]/.test(char)) {
+                event.preventDefault();
+            }
+        }
+
+        // 🔹 Mouse Hover Highlight
+        function highlight(field) {
+            field.style.background = "#e6f7ff";
+        }
+
+        function removeHighlight(field) {
+            field.style.background = "white";
+        }
+
+        // 🔹 Double Click Submit Confirmation
+        function confirmSubmit() {
+            if (validateForm()) {
+                alert("Feedback submitted successfully!");
+            }
+        }
+    </script>
+</head>
+<body>
+
+<div class="box">
+    <h2>Feedback Form</h2>
+
+    <input type="text" id="name" placeholder="Name"
+        onkeypress="validateName(event)"
+        onmouseover="highlight(this)"
+        onmouseout="removeHighlight(this)">
+
+    <input type="email" id="email" placeholder="Email"
+        onmouseover="highlight(this)"
+        onmouseout="removeHighlight(this)">
+
+    <textarea id="feedback" placeholder="Your Feedback"
+        onmouseover="highlight(this)"
+        onmouseout="removeHighlight(this)"></textarea>
+
+    <div id="msg" class="error"></div>
+
+    <button ondblclick="confirmSubmit()">Submit (Double Click)</button>
+</div>
+
+</body>
+</html>
